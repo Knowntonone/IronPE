@@ -1,5 +1,11 @@
-# Ignore target directory
+# Rust
 target/
 
-# Ignore Windows executable files
+# Build artifacts
 *.exe
+*.enc
+*.b64
+
+# Local experiments
+*.bak
+*.working
