@@ -7,7 +7,6 @@ pub fn download_file(url: &str) -> Result<Vec<u8>, String> {
 
     let client = Client::builder()
         .timeout(Duration::from_secs(30))
-        .danger_accept_invalid_certs(true)
         .build()
         .map_err(|e| format!("Failed to create HTTP client: {}", e))?;
 

